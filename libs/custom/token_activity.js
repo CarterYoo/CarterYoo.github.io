@@ -19,20 +19,23 @@
   const arrowOffsets = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
   const localCodexTotal = () => Object.values(codex).reduce((sum, count) => sum + count, earlier.codex || 0);
   const codexLifetime = codexProfile?.lifetimeTokens ?? localCodexTotal();
-  const lifetime = Object.values(claude).reduce((sum, count) => sum + count, codexLifetime + earlier.claude);
+  const claudeLifetime = Object.values(claude).reduce((sum, count) => sum + count, earlier.claude);
+  const lifetime = codexLifetime + claudeLifetime;
   document.getElementById('token-lifetime-total').textContent = whole.format(lifetime);
 
   for (const card of section.querySelectorAll('.token-card')) {
     const totals = reports[card.dataset.provider];
-    const profile = card.dataset.provider === 'codex' ? codexProfile : null;
+    const isCodex = card.dataset.provider === 'codex';
+    const profile = isCodex ? codexProfile : null;
+    const displayTotal = isCodex ? codexLifetime : claudeLifetime;
     const counts = days.map(day => totals[day.toISOString().slice(0, 10)]);
-    const total = counts.reduce((sum, count) => sum + (count || 0), 0);
     const peak = Math.max(0, ...counts.map(count => count || 0));
 
     const summary = document.createElement('p');
     summary.className = 'token-summary';
     if (profile) card.querySelector('h3 span').textContent = 'Codex profile · 36-week activity';
-    if (!peak && !profile) {
+    if (!isCodex) card.querySelector('h3 span').textContent = 'Claude Code logs · 36-week activity';
+    if (!displayTotal && !profile) {
       summary.textContent = 'No usage recorded in this period.';
       card.append(summary);
       continue;
@@ -40,18 +43,19 @@
 
     const amount = document.createElement('strong');
     const numberFormat = profile ? profileNumber : compact;
-    const displayTotal = profile?.lifetimeTokens ?? total;
     const displayPeak = profile?.peakDailyTokens ?? peak;
     amount.textContent = numberFormat.format(displayTotal);
     amount.title = whole.format(displayTotal) + ' tokens';
-    summary.append(amount, profile ? ' lifetime tokens' : ' tokens · 36 weeks');
-    const peakDay = days[counts.indexOf(displayPeak)];
-    const peakLabel = document.createElement('span');
-    peakLabel.className = 'token-peak';
-    peakLabel.title = whole.format(displayPeak) + ' tokens' + (peakDay ? ' on ' + dateLabel.format(peakDay) : '');
-    peakLabel.textContent = 'Peak day · ' + numberFormat.format(displayPeak)
-      + (peakDay ? ' on ' + monthLabel.format(peakDay) + ' ' + peakDay.getUTCDate() : '');
-    summary.append(peakLabel);
+    summary.append(amount, ' lifetime tokens');
+    if (displayPeak) {
+      const peakDay = days[counts.indexOf(displayPeak)];
+      const peakLabel = document.createElement('span');
+      peakLabel.className = 'token-peak';
+      peakLabel.title = whole.format(displayPeak) + ' tokens' + (peakDay ? ' on ' + dateLabel.format(peakDay) : '');
+      peakLabel.textContent = 'Peak day · ' + numberFormat.format(displayPeak)
+        + (peakDay ? ' on ' + monthLabel.format(peakDay) + ' ' + peakDay.getUTCDate() : '');
+      summary.append(peakLabel);
+    }
 
     const scroll = document.createElement('div');
     scroll.className = 'token-scroll';
