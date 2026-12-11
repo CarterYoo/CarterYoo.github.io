@@ -22,8 +22,8 @@ bundle exec jekyll serve
 
 ### AI Token Activity
 
-Run `node scripts/update-token-activity.mjs` on a computer with your Codex and Claude Code session logs and Node.js with npm. The script uses [ccusage](https://ccusage.com/) and writes `_data/token_activity.json`. The homepage includes the chart after that file is added. To refresh the public chart, commit the updated file and deploy through the usual GitHub Pages process.
+Run `node scripts/update-token-activity.mjs` with Node.js, npm, a recent Codex CLI signed in to ChatGPT, and local Claude Code session logs. The script reads cumulative, peak-day, and daily Codex usage through the [Codex app server](https://learn.chatgpt.com/docs/app-server#7-token-usage-chatgpt) and reads Claude Code usage through [ccusage](https://ccusage.com/). To refresh the public chart, commit the updated `_data/token_activity.json` and deploy through the usual GitHub Pages process.
 
-The snapshot contains the update date, daily token totals for each tool over the current Eastern-time calendar week and the previous 35 weeks, and a single total per tool for earlier usage. The homepage adds the earlier totals and the daily totals to show the combined recorded usage. The report covers local coding sessions and includes cached tokens. The script keeps the highest observed daily totals and carries older activity into the earlier totals as the chart window moves forward.
+The snapshot contains only summary token counts and daily totals for the current calendar week and the previous 35 weeks. Codex dates and counts come from the official profile. Claude Code uses Eastern-time dates and includes cached tokens. The combined total adds the official Codex lifetime count to the recorded Claude Code lifetime count. Older Claude Code activity is carried forward as an aggregate.
 
 Based on [Dasol Choi's template](https://github.com/Dasol-Choi/dasol-choi.github.io).

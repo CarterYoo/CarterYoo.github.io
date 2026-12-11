@@ -2,7 +2,7 @@
   const section = document.getElementById('token-activity');
   if (!section) return;
 
-  const { asOf, codex, claude, earlier } = JSON.parse(document.getElementById('token-activity-data').textContent);
+  const { asOf, codex, claude, earlier, codexProfile } = JSON.parse(document.getElementById('token-activity-data').textContent);
   const reports = { codex, claude };
   const weeks = 36;
   const dayMs = 86400000;
@@ -11,38 +11,46 @@
   const days = Array.from({ length: weeks * 7 }, (_, index) => new Date(start + index * dayMs));
   const whole = new Intl.NumberFormat('en-US');
   const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+  const profileNumber = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
   const dateLabel = new Intl.DateTimeFormat('en-US', {
     month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
   });
   const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
   const arrowOffsets = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
-  const lifetime = [...Object.values(codex), ...Object.values(claude), earlier.codex, earlier.claude]
-    .reduce((sum, count) => sum + count, 0);
+  const localCodexTotal = () => Object.values(codex).reduce((sum, count) => sum + count, earlier.codex || 0);
+  const codexLifetime = codexProfile?.lifetimeTokens ?? localCodexTotal();
+  const lifetime = Object.values(claude).reduce((sum, count) => sum + count, codexLifetime + earlier.claude);
   document.getElementById('token-lifetime-total').textContent = whole.format(lifetime);
 
   for (const card of section.querySelectorAll('.token-card')) {
     const totals = reports[card.dataset.provider];
+    const profile = card.dataset.provider === 'codex' ? codexProfile : null;
     const counts = days.map(day => totals[day.toISOString().slice(0, 10)]);
     const total = counts.reduce((sum, count) => sum + (count || 0), 0);
     const peak = Math.max(0, ...counts.map(count => count || 0));
 
     const summary = document.createElement('p');
     summary.className = 'token-summary';
-    if (!peak) {
+    if (profile) card.querySelector('h3 span').textContent = 'Codex profile · 36-week activity';
+    if (!peak && !profile) {
       summary.textContent = 'No usage recorded in this period.';
       card.append(summary);
       continue;
     }
 
     const amount = document.createElement('strong');
-    amount.textContent = compact.format(total);
-    amount.title = whole.format(total) + ' tokens';
-    summary.append(amount, ' tokens · 36 weeks');
-    const peakDay = days[counts.indexOf(peak)];
+    const numberFormat = profile ? profileNumber : compact;
+    const displayTotal = profile?.lifetimeTokens ?? total;
+    const displayPeak = profile?.peakDailyTokens ?? peak;
+    amount.textContent = numberFormat.format(displayTotal);
+    amount.title = whole.format(displayTotal) + ' tokens';
+    summary.append(amount, profile ? ' lifetime tokens' : ' tokens · 36 weeks');
+    const peakDay = days[counts.indexOf(displayPeak)];
     const peakLabel = document.createElement('span');
     peakLabel.className = 'token-peak';
-    peakLabel.title = whole.format(peak) + ' tokens on ' + dateLabel.format(peakDay);
-    peakLabel.textContent = 'Peak · ' + compact.format(peak) + ' on ' + monthLabel.format(peakDay) + ' ' + peakDay.getUTCDate();
+    peakLabel.title = whole.format(displayPeak) + ' tokens' + (peakDay ? ' on ' + dateLabel.format(peakDay) : '');
+    peakLabel.textContent = 'Peak day · ' + numberFormat.format(displayPeak)
+      + (peakDay ? ' on ' + monthLabel.format(peakDay) + ' ' + peakDay.getUTCDate() : '');
     summary.append(peakLabel);
 
     const scroll = document.createElement('div');
@@ -58,6 +66,7 @@
 
     const detail = document.createElement('p');
     detail.className = 'token-detail';
+    const latestRecorded = counts.findLastIndex(count => count > 0);
 
     let previousMonth = days[14].getUTCMonth() === days[0].getUTCMonth() ? -1 : days[0].getUTCMonth();
     for (const [index, day] of days.entries()) {
@@ -77,7 +86,7 @@
       }
       const cell = document.createElement('button');
       const count = counts[index];
-      const isLatest = day.getTime() === lastDay.getTime();
+      const isLatest = latestRecorded === -1 ? day.getTime() === lastDay.getTime() : index === latestRecorded;
       cell.type = 'button';
       cell.tabIndex = isLatest ? 0 : -1;
       cell.disabled = day > lastDay;
