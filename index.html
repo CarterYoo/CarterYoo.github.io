@@ -94,3 +94,18 @@ layout: default
   <div class="section-title-row"><h2 id="resume-heading">Vitæ</h2>{% if site.data.main_info.cv != '' %}<a class="button cv-link" href="{{ site.data.main_info.cv | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↓</span></a>{% endif %}</div>
   {% if site.data.experience.experiences.size > 0 %}<ul class="timeline">{% for exp in site.data.experience.experiences %}<li><div class="{% if exp.category == 'work' %}direction-l{% else %}direction-r{% endif %}"><div class="flag-wrapper"><span class="flag">{{ exp.place | escape }}</span><span class="time-wrapper"><span class="time">{{ exp.time | escape }}</span></span></div><div class="desc"><b>{{ exp.title | escape }}</b>{% if exp.subtitle %}<br>{{ exp.subtitle | escape }}{% endif %}</div></div></li>{% endfor %}</ul>{% endif %}
 </section>
+{% if site.data.token_activity %}
+<section class="docs-section" id="token-activity" aria-labelledby="token-activity-heading" hidden>
+  <h2 id="token-activity-heading">AI Token Activity</h2>
+  <p class="token-lifetime"><strong id="token-lifetime-total"></strong> <span>Total recorded tokens</span></p>
+  <div class="token-cards">
+    <article class="token-card" data-provider="codex" aria-labelledby="codex-title">
+      <h3 id="codex-title">ChatGPT <span>Codex</span></h3>
+    </article>
+    <article class="token-card" data-provider="claude" aria-labelledby="claude-title">
+      <h3 id="claude-title">Claude <span>Claude Code</span></h3>
+    </article>
+  </div>
+  <script type="application/json" id="token-activity-data">{{ site.data.token_activity | jsonify }}</script>
+</section>
+{% endif %}

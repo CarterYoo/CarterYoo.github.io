@@ -12,6 +12,11 @@
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= offset) current = section;
     }
+    const lastSection = sections[sections.length - 1];
+    if (lastSection?.id === 'token-activity' &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+      current = lastSection;
+    }
     for (const link of links) {
       const active = link.hash === '#' + current.id;
       link.classList.toggle('active', active);

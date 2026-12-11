@@ -24,6 +24,7 @@
   <script defer src="{{ '/libs/custom/my_js.js' | prepend: site.baseurl }}?v={{ site.github.build_revision }}"></script>
   <script defer src="{{ '/libs/custom/poster.js' | prepend: site.baseurl }}?v={{ site.github.build_revision }}"></script>
   {% if site.data.main_info.tft_riot_id %}<script defer src="{{ '/libs/custom/tft.js' | prepend: site.baseurl }}?v={{ site.github.build_revision }}"></script>{% endif %}
+  {% if page.url == '/' and site.data.token_activity %}<script defer src="{{ '/libs/custom/token_activity.js' | relative_url }}?v={{ site.github.build_revision }}"></script>{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
@@ -59,6 +60,7 @@
         <li class="navbar-item"><a class="navbar-link" href="#teaching">Teaching</a></li>
         <li class="navbar-item"><a class="navbar-link" href="#honors">Honors</a></li>
         <li class="navbar-item"><a class="navbar-link" href="#resume">Vitae</a></li>
+        {% if page.url == '/' and site.data.token_activity %}<li class="navbar-item"><a class="navbar-link" href="#token-activity">Activity</a></li>{% endif %}
       </ul>
     </nav>
     <main id="main-content">{{ content }}</main>
