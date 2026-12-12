@@ -308,7 +308,7 @@ h3 { font-size: 1.65rem; line-height: 1.45; font-weight: 600; letter-spacing: -.
 .project-tech { color: #8b9298; font-size: 1.15rem; margin-top: 6px; }
 .cv-link { font-size: 12px; height: 34px; line-height: 32px; padding: 0 15px; letter-spacing: 0; text-transform: none; }
 .timeline { width: 100%; font-size: 1.4rem; margin-top: 1.4rem; }
-.timeline::before { width: 2px; margin-left: -1px; background: var(--line); }
+.timeline::before { width: 2px; margin-left: -1px; background: var(--line); z-index: 0; }
 .timeline .flag {
   white-space: normal;
   overflow-wrap: anywhere;
@@ -559,6 +559,23 @@ body { overflow-x: clip; }
   transform: scaleX(0);
 }
 .navbar-link.active::after, .navbar-link:hover::after { transform: scaleX(1); }
+.section-ribbon { position: fixed; top: 0; pointer-events: none; }
+@media print { .section-ribbon { display: none; } }
+@keyframes section-arrival {
+  from { opacity: .3; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: cover 0px cover 20vh) {
+    .docs-section:where(:not(#token-activity)) > :is(h2, .paper, .subsection-heading, p, .research-interests),
+    .section-title-row h2, .timeline li, :where(#news) li {
+      animation: section-arrival auto ease-out backwards;
+      animation-timeline: view();
+      animation-range: cover 0px cover min(20vh, 180px);
+    }
+    .docs-section :is(.paper, li):focus-within { animation: none; }
+  }
+}
 .token-landscape {
   --inset: 2.5%;
   --focus-color: var(--teal);
