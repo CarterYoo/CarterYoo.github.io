@@ -33,7 +33,7 @@
   }
 
   function drawRibbon() {
-    if (!ribbon.isConnected) return;
+    if (!ribbon.isConnected || document.documentElement.classList.contains('jackpot')) return;
     const knots = headings.map(h => h.getBoundingClientRect()).filter(box => box.height)
       .map(box => box.top + box.height / 2);
     const start = knots[0] - 96;
@@ -137,4 +137,24 @@
   reduced.addEventListener('change', resize);
   new ResizeObserver(updateNavigation).observe(main);
   resize();
+
+  if (!document.getElementById('token-activity')) return;
+  const theme = new URL('jackpot.js', document.currentScript.src);
+  theme.search = new URL(document.currentScript.src).search;
+  let matched = 0;
+  window.addEventListener('blur', () => { matched = 0; });
+  window.addEventListener('keydown', event => {
+    if (event.repeat) return;
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.isComposing ||
+        event.target.isContentEditable || event.target.matches?.('input:not([type=range]), textarea, select')) {
+      matched = 0;
+      return;
+    }
+    const digit = /^Numpad[67]$/.test(event.code) ? event.code.at(-1) : event.key;
+    matched = digit === '6767'[matched] ? matched + 1 : Number(digit === '6');
+    if (matched === 4) {
+      matched = 0;
+      import(theme.href).then(module => module.toggle());
+    }
+  });
 })();
