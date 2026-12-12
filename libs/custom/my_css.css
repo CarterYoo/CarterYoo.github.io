@@ -249,7 +249,6 @@ h3 { font-size: 1.65rem; line-height: 1.45; font-weight: 600; letter-spacing: -.
 }
 .main-description { padding-top: 0; overflow-wrap: anywhere; }
 .main-description h1 { font-size: clamp(4.1rem, 5vw, 5.6rem); line-height: 1.1; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: -.05em; }
-.main-description .profile-eyebrow { color: var(--teal); font-size: 1rem; letter-spacing: .18em; font-weight: 600; margin-bottom: 1rem; }
 .main-description .profile-title, .main-description .profile-subtitle { font-size: 1.6rem; line-height: 1.65; letter-spacing: -.015em; text-wrap: balance; }
 .main-description .profile-subtitle { margin-bottom: 1.1rem; }
 .profile-email { font-size: 1.35rem; line-height: 1.8; }

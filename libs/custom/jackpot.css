@@ -25,7 +25,6 @@ html.jackpot {
   color: #fff8ec;
 }
 .jackpot .container { width: var(--screen); max-width: none; padding: 0; }
-.jackpot .attention-plate { display: none; }
 .jackpot :is(a, .tft-summary) { color: #7ffbff; }
 .jackpot :is(a, button, summary):focus-visible { outline: 3px solid #6cffff; outline-offset: 3px; }
 .jp-side {
@@ -164,7 +163,6 @@ html.jackpot {
   paint-order: stroke fill;
 }
 .jackpot .main-description { text-align: center; text-shadow: 0 2px 2px #000, 0 0 6px #150027; }
-.jackpot .main-description .profile-eyebrow { display: none; }
 .jackpot .main-description h1 { font-size: 0; margin: 0 auto 4px; }
 .jackpot h1 img { width: 100%; display: block; filter: drop-shadow(0 0 10px #ffd5008c); }
 .jackpot .main-description :is(.profile-title,.profile-subtitle) {

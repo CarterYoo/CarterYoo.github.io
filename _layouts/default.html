@@ -33,10 +33,9 @@
     <header class="header" id="top">
       <div class="row profile-row">
         <div class="four columns">
-          <img class="u-max-full-width profile-picture" src="{{ site.data.main_info.profile_pic | relative_url }}" alt="{{ site.data.main_info.profile_alt | escape }}" width="1536" height="1024" fetchpriority="high">
+          <img class="u-max-full-width profile-picture" src="{{ site.data.main_info.profile_pic | relative_url }}" alt="{{ site.data.main_info.profile_alt | escape }}" width="400" height="400" fetchpriority="high">
         </div>
         <div class="seven columns offset-by-one main-description">
-          <p class="profile-eyebrow">Purdue University <span>∕</span> Artificial Intelligence</p>
           {% assign surname = site.data.main_info.name | split: ' ' | last %}
           <h1>{{ site.data.main_info.name | remove: surname | escape }}<em>{{ surname | escape }}</em></h1>
           <p class="profile-title">{{ site.data.main_info.title | escape }}</p>

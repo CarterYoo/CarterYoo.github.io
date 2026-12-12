@@ -1,4 +1,3 @@
-/* An illustrated margin follows the eight steps of one attention head. */
 html:not(.jackpot) {
   --ink: #112c46;
   --teal: #076d72;
@@ -9,35 +8,26 @@ html:not(.jackpot) {
   --stock: #faf8f1 url('../../assets/geometry/paper.webp') center top / 660px;
   --rule: url('../../assets/geometry/rule.webp') center / 100% 100% no-repeat;
   --label: url('../../assets/geometry/label.webp') center / 100% 100% no-repeat;
-  --measure: min(66vw, 872px);
-  --margin: min(275px, (100vw - var(--measure)) / 2);
+  --measure: min(80vw, 872px);
   background: var(--stock);
 
   body { font: 400 1.7rem/1.55 'Source Sans 3', sans-serif; color: #233a4a; background: none; }
   .container { width: var(--measure); max-width: none; }
-  .header { margin: 0 calc(var(--margin) * -.44); padding-top: 22px; }
-  .profile-row { display: grid; grid-template-columns: 47% 53%; gap: 0; align-items: center; }
+  .header { margin: 0; padding: clamp(32px, 5vw, 64px) 0 24px; }
+  .profile-row { display: grid; grid-template-columns: 1fr 29%; gap: 6%; align-items: center; }
   .profile-row::after { display: none; }
   .profile-row .columns { margin: 0; width: auto; float: none; }
-  .profile-row .four { width: 110%; }
-  .profile-picture {
-    width: 100%;
-    max-width: none;
-    box-shadow: none;
-    border-radius: 0;
-    mix-blend-mode: multiply;
-  }
-  .main-description { grid-area: 1 / 1; padding: 24px 0; }
-  .main-description .profile-eyebrow, .interest-label, .project-details .project-context {
+  .profile-picture { box-shadow: none; border-radius: 5%; }
+  .main-description { grid-area: 1 / 1; padding: 0; }
+  .interest-label, .project-details .project-context {
     font: 500 1.12rem/1.55 var(--mono);
     letter-spacing: .075em;
     text-transform: uppercase;
     color: var(--teal);
   }
-  .profile-eyebrow span { color: var(--copper); padding: 0 .4em; }
   .main-description h1 {
-    margin: 22px 0 14px;
-    font: 500 clamp(4rem,5.5vw,7.5rem)/1.03 var(--display);
+    margin: 0 0 16px;
+    font: 500 clamp(4rem,6vw,6.6rem)/1.03 var(--display);
     letter-spacing: -.055em;
   }
   .main-description h1 em { font-weight: 400; color: var(--teal); }
@@ -53,21 +43,6 @@ html:not(.jackpot) {
   .social-links a:hover, a:hover, .tft-summary:hover { color: var(--copper); }
   .social-links .fa { font-size: 2.2rem; }
 
-  /* The portrait trails into the same vertical engraving throughout the page. */
-  #main-content { position: relative; }
-  #main-content::after {
-    content: '';
-    pointer-events: none;
-    position: absolute;
-    left: calc(100% + var(--margin) * .09);
-    width: calc(var(--margin) * .84);
-    top: -164px;
-    bottom: 0;
-    background: url('../../assets/geometry/flow.webp') center top / 100% auto repeat-y;
-    mask-image: linear-gradient(transparent, black 95px, black calc(100% - 120px), transparent);
-    mix-blend-mode: multiply;
-    opacity: .78;
-  }
   .navbar { background: var(--stock); border: 0; padding-top: 15px; }
   .navbar::before, .docs-section:not(#about)::before, .footer::before {
     content: '';
@@ -85,7 +60,6 @@ html:not(.jackpot) {
   .navbar-link::after { background: var(--rule); height: 20px; bottom: -3px; }
   .navbar-link svg { display: none; }
   .docs-section { position: relative; border: 0; padding: 46px 0; }
-  .docs-section:not([hidden]) { display: flow-root; }
   #about { padding-top: 28px; }
   .docs-section:not(#about)::before { position: absolute; inset: 0 0 auto; width: 100%; opacity: .52; }
   .docs-section p { line-height: 1.68; }
@@ -175,86 +149,27 @@ html:not(.jackpot) {
   .footer-top, .template-credit { color: #525c60; font-family: var(--mono); }
 }
 
-.attention-plate {
-  position: sticky;
-  top: 106px;
-  float: left;
-  width: calc(var(--margin) * .75);
-  margin: 0 0 0 calc(var(--margin) * -.88);
-  text-align: center;
-  mix-blend-mode: multiply;
-}
-#education .plate-drawing { max-width: 90px; }
-.plate-drawing {
-  width: min(75%, 144px);
-  aspect-ratio: 1;
-  margin: 0 auto 12px;
-  background: url('../../assets/geometry/plates.webp') no-repeat;
-  background-size: 400% 200%;
-  background-position: calc(var(--column) * 100% / 3) calc(var(--row) * 100%);
-}
-.attention-plate a {
-  font: 500 1.06rem/1.3 var(--mono);
-  text-decoration: none;
-  color: var(--copper);
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-.attention-plate strong { display: block; margin: 4px 0; font: 600 1.85rem/1.1 var(--display); color: var(--ink); }
-.plate-equation { font: italic 2rem/1.3 'Cambria Math', 'Times New Roman', serif; color: var(--teal); }
-.plate-equation :is(sup, sub) { font-size: 65%; }
-.plate-note { display: block; margin: 6px auto 0; max-width: 177px; font-size: 1.38rem; line-height: 1.35; color: #415360; }
-
 @media (max-width: 1050px) {
   html:not(.jackpot) {
-    --measure: 80vw;
-    .header { margin: 0; }
-    .main-description h1 { font-size: 5.9vw; }
-    .main-description .profile-eyebrow { font-size: 1rem; letter-spacing: .04em; }
     .docs-section { padding: 32px 0; }
     .navbar-link { font-size: 1.18rem; }
-    #main-content::after { opacity: .58; }
   }
-  .attention-plate {
-    position: static;
-    margin: 0 0 22px;
-    float: none;
-    width: auto;
-    display: flex;
-    gap: 18px;
-    align-items: center;
-    text-align: left;
-  }
-  .plate-drawing { flex: 0 0 82px; margin: 0; }
-  .attention-plate a { display: block; margin-bottom: 4px; }
-  .attention-plate strong { display: inline; margin-right: .6em; }
-  .plate-equation { display: inline-block; font-size: 1.8rem; }
-  .plate-note { max-width: none; margin: 3px 0 0; }
 }
 @media (max-width: 749px) {
   html:not(.jackpot) {
     --measure: 88vw;
     .container { padding: 0; }
-    .header { padding-top: 10px; }
-    .profile-row { display: flex; flex-direction: column; }
-    .profile-row .four { width: min(100%, 414px); }
-    .main-description { text-align: center; padding: 16px 0 12px; }
-    .main-description h1 { font-size: min(12.5vw, 6rem); margin: 14px 0 10px; }
-    .main-description .profile-eyebrow { font-size: min(2.62vw, 1.12rem); }
+    .header { padding: 28px 0 12px; }
+    .profile-row { display: flex; flex-direction: column; gap: 22px; }
+    .profile-row .four { width: min(36vw, 166px); }
+    .main-description { text-align: center; }
+    .main-description h1 { font-size: min(12vw, 5.4rem); margin-bottom: 10px; }
     .main-description :is(.profile-title, .profile-subtitle) { font-size: 1.55rem; }
     .main-description .profile-subtitle { margin-bottom: 11px; }
     .social-links { justify-content: center; margin-top: 14px; }
     .navbar-list { padding-top: 7px; }
     .navbar-link { font-size: clamp(1.06rem, 3.1vw, 1.25rem); line-height: 3.4rem; }
     .docs-section { scroll-margin-top: 92px; }
-    #main-content::after {
-      top: -458px;
-      width: calc(6vw + 23px);
-      left: calc(100% - 23px);
-      background-position-x: left;
-      background-size: 84px auto;
-      opacity: .32;
-    }
     h2 { font-size: 3.6rem; }
     .section-title-row { gap: 8px; }
     .tft-card .tft-summary { font-size: 1.05rem; padding-inline: 27px; }
@@ -263,9 +178,6 @@ html:not(.jackpot) {
     .timeline :is(.direction-l, .direction-r) { display: block; }
     .timeline .desc { margin-top: 6px; }
   }
-  .attention-plate { gap: 12px; }
-  .plate-drawing { flex-basis: min(20vw, 84px); }
-  .plate-note { font-size: 1.32rem; }
 }
 @media (max-width: 620px) {
   html:not(.jackpot) {
@@ -276,16 +188,17 @@ html:not(.jackpot) {
   }
 }
 
-@keyframes engraving-scroll {
-  to { background-position-y: 55%; }
+@keyframes reveal-rule {
+  from { clip-path: inset(0 45%); }
+  to { clip-path: inset(0); }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   html:not(.jackpot) .project-image-link::after { transition: opacity .35s ease; }
-  @supports (animation-timeline: scroll()) {
-    html:not(.jackpot) #main-content::after {
-      animation: engraving-scroll auto linear both;
-      animation-timeline: scroll(root);
-      animation-range: 380px 100%;
+  @supports (animation-timeline: view()) {
+    html:not(.jackpot) .docs-section:not(#about)::before {
+      animation: reveal-rule auto ease-out backwards;
+      animation-timeline: view();
+      animation-range: cover 0px cover 26vh;
     }
   }
 }
