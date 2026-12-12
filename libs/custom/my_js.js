@@ -10,10 +10,10 @@
     const offset = nav.getBoundingClientRect().height + 35;
     let current = sections[0];
     for (const section of sections) {
-      if (section.getBoundingClientRect().top <= offset) current = section;
+      if (!section.hidden && section.getBoundingClientRect().top <= offset) current = section;
     }
     const lastSection = sections[sections.length - 1];
-    if (lastSection?.id === 'token-activity' &&
+    if (lastSection?.id === 'token-activity' && !lastSection.hidden &&
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
       current = lastSection;
     }

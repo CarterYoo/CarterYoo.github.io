@@ -123,4 +123,12 @@
   for (const scroll of section.querySelectorAll('.token-scroll')) {
     scroll.scrollLeft = scroll.scrollWidth;
   }
+
+  const effect = new URL('activity_field.js', document.currentScript.src);
+  effect.search = new URL(document.currentScript.src).search;
+  import(effect.href).then(({ startField }) => {
+    startField({ section, days, reports, lastDay });
+  }).catch(() => {
+    // The calendars and totals work independently of the optional 3D view.
+  });
 })();

@@ -30,6 +30,7 @@
   <a class="skip-link" href="#about">Skip to content</a>
   <div class="container">
     <header class="header" id="top">
+      {% if page.url == '/' and site.data.token_activity %}<div class="profile-field" aria-hidden="true"><canvas></canvas></div>{% endif %}
       <div class="row profile-row">
         <div class="four columns">
           <img class="u-max-full-width profile-picture" src="{{ site.data.main_info.profile_pic | prepend: site.baseurl }}" alt="{{ site.data.main_info.profile_alt | escape }}" width="280" height="280">
@@ -42,10 +43,10 @@
           {% if site.data.main_info.email != '' %}<p class="profile-email"><a href="mailto:{{ site.data.main_info.email | escape }}">{{ site.data.main_info.email | escape }}</a></p>{% endif %}
           {% if site.data.main_info.secondary_email and site.data.main_info.secondary_email != '' %}<p class="profile-email"><a href="mailto:{{ site.data.main_info.secondary_email | escape }}">{{ site.data.main_info.secondary_email | escape }}</a></p>{% endif %}
           <div class="social-links" aria-label="Profile links">
-            {% if site.data.main_info.cv != '' %}<a href="{{ site.data.main_info.cv | prepend: site.baseurl }}" aria-label="CV PDF" target="_blank" rel="noopener noreferrer"><i class="ai ai-cv-square" aria-hidden="true"></i></a>{% endif %}
+            {% if site.data.main_info.cv != '' %}<a href="{{ site.data.main_info.cv | prepend: site.baseurl }}" aria-label="CV PDF" target="_blank" rel="noopener noreferrer"><i class="ai ai-cv" aria-hidden="true"></i></a>{% endif %}
             {% if site.data.main_info.google_scholar != '' %}<a href="{{ site.data.main_info.google_scholar }}" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar-square" aria-hidden="true"></i></a>{% endif %}
-            {% if site.data.main_info.github != '' %}<a href="{{ site.data.main_info.github }}" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square" aria-hidden="true"></i></a>{% endif %}
-            {% if site.data.main_info.linkedin != '' %}<a href="{{ site.data.main_info.linkedin }}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>{% endif %}
+            {% if site.data.main_info.github != '' %}<a href="{{ site.data.main_info.github }}" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i></a>{% endif %}
+            {% if site.data.main_info.linkedin != '' %}<a href="{{ site.data.main_info.linkedin }}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin" aria-hidden="true"></i></a>{% endif %}
             {% if site.data.main_info.twitter != '' %}<a href="{{ site.data.main_info.twitter }}" aria-label="X" class="social-x" target="_blank" rel="noopener noreferrer">𝕏</a>{% endif %}
           </div>
         </div>
@@ -60,7 +61,7 @@
         <li class="navbar-item"><a class="navbar-link" href="#teaching">Teaching</a></li>
         <li class="navbar-item"><a class="navbar-link" href="#honors">Honors</a></li>
         <li class="navbar-item"><a class="navbar-link" href="#resume">Vitae</a></li>
-        {% if page.url == '/' and site.data.token_activity %}<li class="navbar-item"><a class="navbar-link" href="#token-activity">Activity</a></li>{% endif %}
+        {% if page.url == '/' and site.data.token_activity %}<li class="navbar-item"><a class="navbar-link" href="#token-activity"><svg viewBox="0 0 24 14" width="22" height="14" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 6C6 6 8 12 13 12S18 6 23 6" stroke="#db7546"/><path d="M1 10C6 10 7 2 11 2S17 10 23 10" stroke="#118897"/></svg>Activity</a></li>{% endif %}
       </ul>
     </nav>
     <main id="main-content">{{ content }}</main>

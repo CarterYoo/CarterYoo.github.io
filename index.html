@@ -98,6 +98,22 @@ layout: default
 <section class="docs-section" id="token-activity" aria-labelledby="token-activity-heading" hidden>
   <h2 id="token-activity-heading">AI Token Activity</h2>
   <p class="token-lifetime"><strong id="token-lifetime-total"></strong> <span>Total recorded tokens</span></p>
+  <div class="token-landscape" hidden>
+    <div class="week-toolbar">
+      <button class="week-play" type="button" aria-label="Play weekly activity"></button>
+      <span class="week-date"></span>
+      <span class="week-value">ChatGPT <b></b></span>
+      <span class="week-value week-claude">Claude <b></b></span>
+    </div>
+    <div class="week-plot">
+      <canvas aria-hidden="true"></canvas>
+      <div class="week-track">
+        <span class="week-cursor"></span>
+        <input aria-label="Weekly token activity" type="range" min="0" max="35" step="1">
+      </div>
+    </div>
+    <div class="week-months" aria-hidden="true"></div>
+  </div>
   <div class="token-cards">
     <article class="token-card" data-provider="codex" aria-labelledby="codex-title">
       <h3 id="codex-title">ChatGPT <span>Codex</span></h3>
