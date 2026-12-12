@@ -6,20 +6,21 @@
   <title>{{ site.title | escape }}</title>
   <meta name="description" content="{{ site.description | escape }}">
   <meta name="author" content="{{ site.data.main_info.name | escape }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#faf8f1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ site.title | escape }}">
   <meta property="og:description" content="{{ site.description | escape }}">
   {% if site.url != '' %}<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Newsreader:ital,opsz,wght@0,60,500;0,60,600;1,60,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/libs/external/skeleton/normalize.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/libs/external/skeleton/skeleton.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/libs/external/font-awesome-4.7.0/css/font-awesome.min.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/libs/external/academicons-1.8.6/css/academicons.min.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/libs/external/timeline.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/libs/custom/my_css.css' | prepend: site.baseurl }}?v={{ site.github.build_revision }}">
+  <link rel="stylesheet" href="{{ '/libs/custom/geometry.css' | relative_url }}?v={{ site.github.build_revision }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | prepend: site.baseurl }}">
   <script defer src="{{ '/libs/custom/my_js.js' | prepend: site.baseurl }}?v={{ site.github.build_revision }}"></script>
   <script defer src="{{ '/libs/custom/poster.js' | prepend: site.baseurl }}?v={{ site.github.build_revision }}"></script>
@@ -30,14 +31,14 @@
   <a class="skip-link" href="#about">Skip to content</a>
   <div class="container">
     <header class="header" id="top">
-      {% if page.url == '/' and site.data.token_activity %}<div class="profile-field" aria-hidden="true"><canvas></canvas></div>{% endif %}
       <div class="row profile-row">
         <div class="four columns">
-          <img class="u-max-full-width profile-picture" src="{{ site.data.main_info.profile_pic | prepend: site.baseurl }}" alt="{{ site.data.main_info.profile_alt | escape }}" width="280" height="280">
+          <img class="u-max-full-width profile-picture" src="{{ site.data.main_info.profile_pic | relative_url }}" alt="{{ site.data.main_info.profile_alt | escape }}" width="1536" height="1024" fetchpriority="high">
         </div>
         <div class="seven columns offset-by-one main-description">
-          <p class="profile-eyebrow">PERSONAL WEBSITE</p>
-          <h1>{{ site.data.main_info.name | escape }}</h1>
+          <p class="profile-eyebrow">Purdue University <span>∕</span> Artificial Intelligence</p>
+          {% assign surname = site.data.main_info.name | split: ' ' | last %}
+          <h1>{{ site.data.main_info.name | remove: surname | escape }}<em>{{ surname | escape }}</em></h1>
           <p class="profile-title">{{ site.data.main_info.title | escape }}</p>
           <p class="profile-subtitle">{{ site.data.main_info.subtitle | escape }}</p>
           {% if site.data.main_info.email != '' %}<p class="profile-email"><a href="mailto:{{ site.data.main_info.email | escape }}">{{ site.data.main_info.email | escape }}</a></p>{% endif %}

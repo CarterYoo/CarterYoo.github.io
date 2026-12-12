@@ -2,6 +2,7 @@
 layout: default
 ---
 <section class="docs-section" id="about" aria-labelledby="about-heading">
+  {% include plate.html n=1 title="Token vectors" math="xᵢ ∈ ℝ<sup>d</sup>" note="Each point represents a token in a space of d dimensions." %}
   <div class="section-title-row about-title-row">
     <h2 id="about-heading">About</h2>
     {% if site.data.main_info.tft_riot_id %}
@@ -26,12 +27,14 @@ layout: default
 </section>
 {% endif %}
 <section class="docs-section" id="education" aria-labelledby="education-heading">
+  {% include plate.html n=2 title="Input matrix" math="X ∈ ℝ<sup>n × d</sup>" note="Stack n token vectors as rows of one matrix." %}
   <h2 id="education-heading">Education</h2>
   {% for edu in site.data.content.education %}
   <article class="paper"><div class="entry-heading"><h3>{{ edu.school | escape }}</h3><span class="entry-date">{{ edu.time | escape }}</span></div><p>{{ edu.degree | escape }}</p>{% if edu.description %}<p class="secondary-text">{{ edu.description | escape }}</p>{% endif %}</article>
   {% endfor %}
 </section>
 <section class="docs-section" id="publications" aria-labelledby="publications-heading">
+  {% include plate.html n=3 title="Queries" math="Q = XW<sub>Q</sub>" note="A learned projection gives each token a query." %}
   <div class="section-title-row"><h2 id="publications-heading">Publications</h2>{% if site.data.main_info.google_scholar != '' %}<a class="subtle-link" href="{{ site.data.main_info.google_scholar }}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>{% endif %}</div>
   {% if site.data.publications.papers.size > 0 %}
   
@@ -44,6 +47,7 @@ layout: default
   {% else %}<p class="secondary-text">Publications will be added here.</p>{% endif %}
 </section>
 <section class="docs-section" id="projects" aria-labelledby="projects-heading">
+  {% include plate.html n=4 title="Keys" math="K = XW<sub>K</sub>" note="A second projection gives each token a key to match against queries." %}
   <h2 id="projects-heading">Projects</h2>
   {% for project in site.data.projects.projects %}
   <article class="paper project-row">
@@ -67,6 +71,7 @@ layout: default
   {% endfor %}
 </section>
 <section class="docs-section" id="teaching" aria-labelledby="teaching-heading">
+  {% include plate.html n=5 title="Values" math="V = XW<sub>V</sub>" note="A third projection produces the vectors that attention will mix." %}
   <h2 id="teaching-heading">Teaching</h2>
   {% for item in site.data.content.teaching %}
   <article class="paper project-row">
@@ -84,6 +89,7 @@ layout: default
 </section>
 {% if site.data.content.honors.size > 0 %}
 <section class="docs-section" id="honors" aria-labelledby="honors-heading">
+  {% include plate.html n=6 title="Scaled scores" math="S = QKᵀ / √d<sub>k</sub>" note="Scale each dot product by the square root of the key dimension." %}
   <h2 id="honors-heading">Honors</h2>
   {% for honor in site.data.content.honors %}
   <article class="paper honor"><div class="entry-heading"><h3>{% if honor.url and honor.url != '' %}<a href="{{ honor.url }}" target="_blank" rel="noopener noreferrer">{{ honor.title | escape }}</a>{% else %}{{ honor.title | escape }}{% endif %}</h3><span class="entry-date">{{ honor.time | escape }}</span></div>{% if honor.description and honor.description != '' %}<p class="secondary-text">{{ honor.description | escape }}</p>{% endif %}</article>
@@ -91,11 +97,13 @@ layout: default
 </section>
 {% endif %}
 <section class="docs-section" id="resume" aria-labelledby="resume-heading">
+  {% include plate.html n=7 title="Attention weights" math="A = softmax(S)" note="Softmax turns each row of scores into weights that sum to one." %}
   <div class="section-title-row"><h2 id="resume-heading">Vitæ</h2>{% if site.data.main_info.cv != '' %}<a class="button cv-link" href="{{ site.data.main_info.cv | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↓</span></a>{% endif %}</div>
   {% if site.data.experience.experiences.size > 0 %}<ul class="timeline">{% for exp in site.data.experience.experiences %}<li><div class="{% if exp.category == 'work' %}direction-l{% else %}direction-r{% endif %}"><div class="flag-wrapper"><span class="flag">{{ exp.place | escape }}</span><span class="time-wrapper"><span class="time">{{ exp.time | escape }}</span></span></div><div class="desc"><b>{{ exp.title | escape }}</b>{% if exp.subtitle %}<br>{{ exp.subtitle | escape }}{% endif %}</div></div></li>{% endfor %}</ul>{% endif %}
 </section>
 {% if site.data.token_activity %}
 <section class="docs-section" id="token-activity" aria-labelledby="token-activity-heading" hidden>
+  {% include plate.html n=8 title="Weighted sum" math="Z = AV" note="Each output is a weighted sum of the value vectors." %}
   <h2 id="token-activity-heading">AI Token Activity</h2>
   <p class="token-lifetime"><strong id="token-lifetime-total"></strong> <span>Total recorded tokens</span></p>
   <div class="token-landscape" hidden>

@@ -528,27 +528,8 @@ html { scroll-padding-top: 0; }
 .about-title-row .tft-summary { padding: 7px 12px; font-size: 1.2rem; color: var(--teal); }
 .about-title-row .tft-card[open] .tft-body { position: absolute; right: -1px; top: calc(100% + 6px); z-index: 30; width: 280px; max-width: calc(100vw - 32px); padding: 12px 16px; background: #fbfcfd; border: 1px solid #e3e8ec; border-radius: 6px; box-shadow: 0 14px 34px rgba(20, 26, 32, .14); }
 
-/* The two woven surfaces share the colors of the daily calendars. */
 body { overflow-x: clip; }
-.header { position: relative; isolation: isolate; }
-.profile-field {
-  position: absolute;
-  inset: -64px auto -52px 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  z-index: -1;
-  overflow: hidden;
-}
-.profile-field canvas, .week-plot canvas { display: block; width: 100%; height: 100%; }
-.profile-field canvas {
-  mask-image: linear-gradient(to bottom, transparent, #000 11%, #000 83%, transparent);
-}
-.profile-field::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse min(50vw, 650px) 64% at 55% 45%, white 37%, #fffffff5 60%, transparent 90%);
-}
+.week-plot canvas { display: block; width: 100%; height: 100%; }
 .navbar-link { position: relative; }
 .navbar-link::after {
   content: "";
@@ -559,8 +540,6 @@ body { overflow-x: clip; }
   transform: scaleX(0);
 }
 .navbar-link.active::after, .navbar-link:hover::after { transform: scaleX(1); }
-.section-ribbon { position: fixed; top: 0; pointer-events: none; }
-@media print { .section-ribbon { display: none; } }
 @keyframes section-arrival {
   from { opacity: .3; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
@@ -660,15 +639,9 @@ body { overflow-x: clip; }
 .week-months { position: relative; height: 24px; margin: 7px var(--inset) 0; color: #667079; font-size: 1.1rem; }
 .week-months span { position: absolute; transform: translateX(-50%); }
 .token-grid button.in-week { box-shadow: 0 0 0 1px var(--token-4); }
-@media (max-width: 749px) {
-  .profile-field { top: -36px; bottom: -36px; }
-  .profile-field::after { background: radial-gradient(ellipse 50% 67% at 58% 46%, #fff 33%, #fffffff5 75%, transparent); }
-}
 @media (max-width: 549px) {
   .container { padding-inline: 0; }
   .about-title-row { column-gap: 8px; }
-  .profile-field { height: 166px; }
-  .profile-field::after { display: none; }
   .week-toolbar { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 12px; font-size: 1.2rem; }
   .week-date { grid-column: span 2; }
   .week-value { grid-column: span 2; grid-row: 2; }

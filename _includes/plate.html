@@ -1,0 +1,10 @@
+{% assign cell = include.n | minus: 1 %}
+<figure class="attention-plate" style="--column: {{ cell | modulo: 4 }}; --row: {{ cell | divided_by: 4 }}">
+  <div class="plate-drawing" aria-hidden="true"></div>
+  <figcaption>
+    <a href="https://arxiv.org/abs/1706.03762" title="Attention Is All You Need">Self-attention · 0{{ include.n }}</a>
+    <strong>{{ include.title }}</strong>
+    <span class="plate-equation">{{ include.math }}</span>
+    <span class="plate-note">{{ include.note }}</span>
+  </figcaption>
+</figure>

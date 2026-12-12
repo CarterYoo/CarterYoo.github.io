@@ -6,7 +6,6 @@ const vertex = `#version 300 es
   uniform float time, focus, inset, reveal;
   uniform vec2 pointer;
   uniform vec2 totals[36];
-  uniform bool landscape;
   out vec3 thread;
   out float light, depth, usage;
 
@@ -25,37 +24,21 @@ const vertex = `#version 300 es
     float x = u * 2.0 - 1.0;
     float y, z;
     thread = position;
-    usage = 1.0;
-    if (landscape) {
-      float week = u * 35.0;
-      float base = heightAt(week, layer);
-      float turn = sin(week * 0.68 + time * 0.2);
-      float side = s + 0.15 * turn * abs(s);
-      float h = mix(base, heightAt(week + side * 1.4, layer), abs(s) * 0.8);
-      usage = smoothstep(0.0, 0.28, h);
-      float slope = exp(-3.9 * side * side);
-      float lift = smoothstep(0.0, 0.65, reveal * 1.6 - u * 0.8);
-      z = s * 0.47 + layer * 0.27;
-      x = x * (1.0 - 2.0 * inset) + s * (0.024 + 0.012 * pointer.x);
-      y = -0.49 - 0.21 * layer - s * (0.205 + 0.04 * pointer.y);
-      y += lift * 1.36 * h * slope;
-      light = exp(-pow(abs(week-focus) * 0.85, 2.0));
-    } else {
-      float sweep = time * 0.24;
-      float a = x * 5.6 + sweep + layer * 2.4;
-      float twist = a + 1.35 * s + 0.46 * sin(s * 3.6 - x * 2.8 + sweep);
-      float width = 0.42 + 0.135 * sin(a * 0.85 + 0.4);
-      float bend = exp(-6.0 * (x - pointer.x) * (x - pointer.x));
-      z = width * s * cos(twist) + 0.24 * cos(a);
-      float center = -0.76 + 1.13 * x * x + 0.14 * sin(5.9*x + sweep + 0.4);
-      center += 0.24 * sin(x * 6.4 + sweep + layer * 1.8) + 0.07 * layer;
-      y = center + width * s * sin(twist) + 0.15 * sin(a + 1.8*s);
-      y += bend * (pointer.y * 0.27 + s * 0.12) + 0.09 * cos(twist * 1.4);
-      x *= 1.16;
-      light = 0.38 + 0.45 * sin(a + s * 2.5) + 0.3 * bend;
-    }
+    float week = u * 35.0;
+    float base = heightAt(week, layer);
+    float turn = sin(week * 0.68 + time * 0.2);
+    float side = s + 0.15 * turn * abs(s);
+    float h = mix(base, heightAt(week + side * 1.4, layer), abs(s) * 0.8);
+    usage = smoothstep(0.0, 0.28, h);
+    float slope = exp(-3.9 * side * side);
+    float lift = smoothstep(0.0, 0.65, reveal * 1.6 - u * 0.8);
+    z = s * 0.47 + layer * 0.27;
+    x = x * (1.0 - 2.0 * inset) + s * (0.024 + 0.012 * pointer.x);
+    y = -0.49 - 0.21 * layer - s * (0.205 + 0.04 * pointer.y);
+    y += lift * 1.36 * h * slope;
+    light = exp(-pow(abs(week-focus) * 0.85, 2.0));
     depth = z;
-    float perspective = 1.0 - z * (landscape ? 0.012 : 0.22);
+    float perspective = 1.0 - z * 0.012;
     gl_Position = vec4(x, y, -z * 0.4, perspective);
   }`;
 
@@ -63,8 +46,7 @@ const fragment = `#version 300 es
   precision highp float;
   in vec3 thread;
   in float depth, light, usage;
-  uniform float time, reveal, density;
-  uniform bool landscape;
+  uniform float time, density;
   out vec4 color;
 
   // Use screen derivatives to soften the lines as the surface turns edge on.
@@ -77,8 +59,8 @@ const fragment = `#version 300 es
 
   void main() {
     float u = thread.x, s = thread.y, layer = thread.z;
-    float warp = s * (landscape ? 21.0 : 38.0) * density;
-    float crossing = u * (landscape ? 105.0 : 210.0) * density;
+    float warp = s * 21.0 * density;
+    float crossing = u * 105.0 * density;
     float strands = ruled(warp, 1.1);
     float weft = ruled(crossing, 0.78);
     float beads = ruled(warp / 3.0, 2.5) * ruled(crossing * 0.38 - time * 0.9, 2.5);
@@ -88,17 +70,11 @@ const fragment = `#version 300 es
     vec3 copper = mix(vec3(0.71,0.21,0.07), vec3(1.0,0.68,0.34), glow);
     vec3 ink = mix(teal, copper, layer);
     float edge = 1.0 - smoothstep(0.76, 1.0, abs(s));
-    float opacity;
-    if (landscape) {
-      float face = smoothstep(-0.1, 0.25, s);
-      float crest = exp(-s*s*44.0);
-      opacity = (0.13 + 0.56*strands + 0.08*weft + 0.5*beads + 0.43*crest)
-        * (0.44 + 0.51*face + 0.34*light + 0.18*layer) * (0.13 + 0.87*usage);
-      ink = mix(ink, vec3(0.95,0.98,1.0), 0.53*abs(s));
-    } else {
-      opacity = (0.052 + 0.65*strands + 0.09*weft + 0.87*beads)
-        * (0.86 - layer * 0.21) * (0.89 + depth * 0.44) * reveal;
-    }
+    float face = smoothstep(-0.1, 0.25, s);
+    float crest = exp(-s*s*44.0);
+    float opacity = (0.13 + 0.56*strands + 0.08*weft + 0.5*beads + 0.43*crest)
+      * (0.44 + 0.51*face + 0.34*light + 0.18*layer) * (0.13 + 0.87*usage);
+    ink = mix(ink, vec3(0.95,0.98,1.0), 0.53*abs(s));
     color = vec4(ink, clamp(opacity * edge, 0.0, 1.0));
   }`;
 
@@ -127,8 +103,7 @@ function weave(canvas, heights) {
   const { gl } = renderer;
   if (!(gl instanceof WebGL2RenderingContext)) return;
   const uniforms = {
-    landscape: { type: 'bool', value: !!heights },
-    totals: { type: 'vec2[]', value: heights || new Float32Array(72) },
+    totals: { type: 'vec2[]', value: heights },
     pointer: { type: 'vec2', value: [0, 0] },
     inset: { type: 'float', value: 0 },
     density: { type: 'float', value: 1 },
@@ -141,7 +116,7 @@ function weave(canvas, heights) {
     gl.clearColor(1, 1, 1, 1);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    geometry = surface(gl, heights ? 350 : 192);
+    geometry = surface(gl, 350);
     program = new Program(gl, { vertex, fragment, uniforms });
   }
   prepare();
@@ -164,8 +139,8 @@ function weave(canvas, heights) {
     const pointer = uniforms.pointer.value;
     for (let i = 0; i < 2; i++) pointer[i] = reduced.matches ? 0 : target[i] + (pointer[i] - target[i]) * Math.exp(-7 * dt);
     uniforms.time.value = reduced.matches ? 0 : elapsed;
-    uniforms.reveal.value = reduced.matches ? 1 : Math.min(1, elapsed / (heights ? 1.25 : 0.6));
-    if (heights && uniforms.reveal.value === 1) host.classList.add('is-ready');
+    uniforms.reveal.value = reduced.matches ? 1 : Math.min(1, elapsed / 1.25);
+    if (uniforms.reveal.value === 1) host.classList.add('is-ready');
     renderer.render({ geometry, program, primitiveType: gl.TRIANGLE_STRIP });
     if (!reduced.matches && (elapsed < 4.5 || now < movingUntil)) requestDraw();
   }
@@ -177,8 +152,8 @@ function weave(canvas, heights) {
     if (!width || !height) return;
     const pixelRatio = Math.min(2, Math.max(1.5, devicePixelRatio), 3200 / width);
     renderer.setSize({ width, height, pixelRatio });
-    uniforms.density.value = Math.min(1, Math.max(0.56, width / (heights ? 740 : 980)));
-    if (heights) uniforms.inset.value = host.querySelector('.week-track').offsetLeft / width;
+    uniforms.density.value = Math.min(1, Math.max(0.56, width / 740));
+    uniforms.inset.value = host.querySelector('.week-track').offsetLeft / width;
     requestDraw();
   }
   const observer = new IntersectionObserver(([entry]) => {
@@ -198,12 +173,11 @@ function weave(canvas, heights) {
     movingUntil = performance.now() + 900;
     requestDraw();
   };
-  const region = heights ? host : document.querySelector('.header');
-  region.addEventListener('pointermove', event => {
+  host.addEventListener('pointermove', event => {
     const box = host.getBoundingClientRect();
     move((event.clientX - box.left) * 2 / box.width - 1, 1 - (event.clientY - box.top) * 2 / box.height);
   });
-  region.addEventListener('pointerleave', () => move(0, 0));
+  host.addEventListener('pointerleave', () => move(0, 0));
   return index => {
     uniforms.focus.value = index;
     requestDraw();
@@ -211,8 +185,6 @@ function weave(canvas, heights) {
 }
 
 export function startField({ section, days, reports, lastDay }) {
-  const header = document.querySelector('.profile-field canvas');
-  if (header) weave(header);
   const panel = section.querySelector('.token-landscape');
   const weeks = Array.from({ length: days.length / 7 }, (_, i) => {
     const dates = days.slice(i * 7, i * 7 + 7).filter(day => day <= lastDay);
