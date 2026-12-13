@@ -90,6 +90,9 @@ html:not(.jackpot) {
     inset: 0;
     background: url('../../assets/geometry/studies.webp') var(--study) no-repeat;
   }
+  .project-image-link:has([src$="spar-final-report-2026.png"])::after {
+    background: url('../../assets/geometry/spar-final-report-2026.webp') center / cover no-repeat;
+  }
   .project-image-link:is(:hover, :focus-visible)::after { opacity: 0; }
   .project-figure figcaption { font: 500 1.02rem/1.55 var(--mono); color: #56626c; }
   .project-details .project-context { font-size: 1.02rem; letter-spacing: .02em; }
