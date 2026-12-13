@@ -383,6 +383,8 @@ h3 { font-size: 1.65rem; line-height: 1.45; font-weight: 600; letter-spacing: -.
 @media (max-width: 660px) { .timeline .flag::before { margin-left: 0; } .timeline .desc { box-shadow: none; } }
 html { scroll-padding-top: 0; }
 .docs-section { scroll-margin-top: 85px; }
+#reports { scroll-margin-top: 102px; }
+#reports ~ .paper-row .project-image-link { aspect-ratio: auto; }
 .timeline .flag-wrapper { max-width: 100%; text-align: inherit; }
 .timeline .flag { display: inline-block; max-width: 100%; }
 .timeline .time-wrapper { display: block; margin-top: 6px; text-align: inherit; }

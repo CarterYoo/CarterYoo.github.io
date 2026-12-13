@@ -33,15 +33,43 @@ layout: default
 </section>
 <section class="docs-section" id="publications" aria-labelledby="publications-heading">
   <div class="section-title-row"><h2 id="publications-heading">Publications</h2>{% if site.data.main_info.google_scholar != '' %}<a class="subtle-link" href="{{ site.data.main_info.google_scholar }}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>{% endif %}</div>
-  {% if site.data.publications.papers.size > 0 %}
-  
   {% assign selected_papers = site.data.publications.papers | where: 'selected', 'y' %}
-  {% assign preprints = selected_papers | where: 'type', 'preprint' %}
-  {% if preprints.size > 0 %}<h3 class="subsection-heading">Preprints</h3>{% endif %}
-  {% for paper in preprints %}<article class="paper{% if paper.figure %} project-row paper-row{% endif %}">{% if paper.figure %}<figure class="project-figure"><a class="project-image-link" href="{{ paper.figure | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ paper.title | escape }} figure at full size"><img class="project-thumbnail" src="{{ paper.figure | prepend: site.baseurl }}" alt="{{ paper.figure_alt | default: paper.title | escape }}" loading="lazy" width="960" height="600"></a>{% if paper.figure_caption %}<figcaption>{{ paper.figure_caption | escape }} <span aria-hidden="true">↗</span></figcaption>{% endif %}</figure>{% endif %}<div class="paper-details"><h3>{{ paper.title | escape }}</h3>{% if paper.authors and paper.authors != '' %}<p>{{ paper.authors }}</p>{% endif %}<p class="paper-venue"><i>{{ paper.venue | escape }}</i></p><div class="paper-buttons">{% if paper.paper_pdf and paper.paper_pdf != '' %}<a class="button" href="{{ paper.paper_pdf }}" target="_blank" rel="noopener noreferrer">Paper</a>{% endif %}{% if paper.poster and paper.poster != '' %}<a class="button poster-link" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer"{% if paper.poster_preview %} data-preview="{{ paper.poster_preview | prepend: site.baseurl }}" data-title="{{ paper.title | escape }}"{% endif %}>Poster</a>{% endif %}{% if paper.demo and paper.demo != '' %}<a class="button" href="{{ paper.demo | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer">{{ paper.demo_label | default: 'Demo' | escape }} <span aria-hidden="true">↗</span></a>{% endif %}{% if paper.code %}<a class="button" href="{{ paper.code }}" target="_blank" rel="noopener noreferrer">Code</a>{% endif %}{% if paper.dataset %}<a class="button" href="{{ paper.dataset }}" target="_blank" rel="noopener noreferrer">Dataset</a>{% endif %}{% if paper.huggingface %}<a class="button" href="{{ paper.huggingface }}" target="_blank" rel="noopener noreferrer">Hugging Face</a>{% endif %}</div></div></article>{% endfor %}
-  {% if selected_papers.size > preprints.size %}<h3 class="subsection-heading">Workshop Papers</h3>{% endif %}
-  {% for paper in selected_papers %}{% if paper.type != 'preprint' %}<article class="paper{% if paper.figure %} project-row paper-row{% endif %}">{% if paper.figure %}<figure class="project-figure"><a class="project-image-link" href="{{ paper.figure | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ paper.title | escape }} figure at full size"><img class="project-thumbnail" src="{{ paper.figure | prepend: site.baseurl }}" alt="{{ paper.figure_alt | default: paper.title | escape }}" loading="lazy" width="960" height="600"></a>{% if paper.figure_caption %}<figcaption>{{ paper.figure_caption | escape }} <span aria-hidden="true">↗</span></figcaption>{% endif %}</figure>{% endif %}<div class="paper-details"><h3>{{ paper.title | escape }}</h3>{% if paper.authors and paper.authors != '' %}<p>{{ paper.authors }}</p>{% endif %}<p class="paper-venue"><i>{{ paper.venue | escape }}</i></p><div class="paper-buttons">{% if paper.paper_pdf and paper.paper_pdf != '' %}<a class="button" href="{{ paper.paper_pdf }}" target="_blank" rel="noopener noreferrer">Paper</a>{% endif %}{% if paper.poster and paper.poster != '' %}<a class="button poster-link" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer"{% if paper.poster_preview %} data-preview="{{ paper.poster_preview | prepend: site.baseurl }}" data-title="{{ paper.title | escape }}"{% endif %}>Poster</a>{% endif %}{% if paper.demo and paper.demo != '' %}<a class="button" href="{{ paper.demo | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer">{{ paper.demo_label | default: 'Demo' | escape }} <span aria-hidden="true">↗</span></a>{% endif %}{% if paper.code %}<a class="button" href="{{ paper.code }}" target="_blank" rel="noopener noreferrer">Code</a>{% endif %}{% if paper.dataset %}<a class="button" href="{{ paper.dataset }}" target="_blank" rel="noopener noreferrer">Dataset</a>{% endif %}{% if paper.huggingface %}<a class="button" href="{{ paper.huggingface }}" target="_blank" rel="noopener noreferrer">Hugging Face</a>{% endif %}</div></div></article>{% endif %}{% endfor %}
-  {% else %}<p class="secondary-text">Publications will be added here.</p>{% endif %}
+  {% assign publication_types = 'preprint,publication,report' | split: ',' %}
+  {% for type in publication_types %}
+    {% assign papers = selected_papers | where: 'type', type %}
+    {% if papers.size == 0 %}{% continue %}{% endif %}
+    {% case type %}
+      {% when 'preprint' %}<h3 class="subsection-heading">Preprints</h3>
+      {% when 'publication' %}<h3 class="subsection-heading">Workshop Papers</h3>
+      {% when 'report' %}<h3 class="subsection-heading" id="reports">Technical Reports</h3>
+    {% endcase %}
+    {% for paper in papers %}
+    <article class="paper{% if paper.figure %} project-row paper-row{% endif %}">
+      {% if paper.figure %}
+      <figure class="project-figure">
+        <a class="project-image-link" href="{{ paper.figure | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ paper.title | escape }} figure at full size">
+          <img class="project-thumbnail" src="{{ paper.figure | relative_url }}" alt="{{ paper.figure_alt | default: paper.title | escape }}" loading="lazy">
+        </a>
+        {% if paper.figure_caption %}<figcaption>{{ paper.figure_caption | escape }} <span aria-hidden="true">↗</span></figcaption>{% endif %}
+      </figure>
+      {% endif %}
+      <div class="paper-details">
+        <h3>{{ paper.title | escape }}</h3>
+        {% if paper.authors and paper.authors != '' %}<p>{{ paper.authors }}</p>{% endif %}
+        <p class="paper-venue"><i>{{ paper.venue | escape }}</i></p>
+        <div class="paper-buttons">
+          {% if paper.paper_pdf and paper.paper_pdf != '' %}<a class="button" href="{{ paper.paper_pdf | relative_url }}" target="_blank" rel="noopener noreferrer">{% if type == 'report' %}Report PDF{% else %}Paper{% endif %}</a>{% endif %}
+          {% if paper.poster and paper.poster != '' %}<a class="button poster-link" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer"{% if paper.poster_preview %} data-preview="{{ paper.poster_preview | prepend: site.baseurl }}" data-title="{{ paper.title | escape }}"{% endif %}>Poster</a>{% endif %}
+          {% if paper.demo and paper.demo != '' %}<a class="button" href="{{ paper.demo | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer">{{ paper.demo_label | default: 'Demo' | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+          {% if paper.code %}<a class="button" href="{{ paper.code }}" target="_blank" rel="noopener noreferrer">Code</a>{% endif %}
+          {% if paper.dataset %}<a class="button" href="{{ paper.dataset }}" target="_blank" rel="noopener noreferrer">Dataset</a>{% endif %}
+          {% if paper.huggingface %}<a class="button" href="{{ paper.huggingface }}" target="_blank" rel="noopener noreferrer">Hugging Face</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  {% endfor %}
+  {% if selected_papers.size == 0 %}<p class="secondary-text">Publications will be added here.</p>{% endif %}
 </section>
 <section class="docs-section" id="projects" aria-labelledby="projects-heading">
   <h2 id="projects-heading">Projects</h2>
