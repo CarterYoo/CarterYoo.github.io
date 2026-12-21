@@ -388,6 +388,7 @@ html { scroll-padding-top: 0; }
 .timeline .flag-wrapper { max-width: 100%; text-align: inherit; }
 .timeline .flag { display: inline-block; max-width: 100%; }
 .timeline .time-wrapper { display: block; margin-top: 6px; text-align: inherit; }
+.timeline .desc p { margin: 6px 0; }
 .timeline .time { color: #546873; font-size: 1.15rem; background: transparent; padding: 0; }
 
 /* Project figures retain their full aspect ratio and open at source resolution. */

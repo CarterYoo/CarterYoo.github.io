@@ -1,24 +1,32 @@
 about:
-  - "Hi, I'm Seunghyun! I'm an AI undergrad at Purdue (minoring in math), a Research Fellow at the Supervised Program for Alignment Research, and an Undergraduate Researcher at the Governance and Responsible AI Lab (GRAIL). What I really want is to do research that truly helps humanity. For me, that means finding the interpretability technique or model architecture that actually fits a problem, then using it to solve the problem outright, figure out what's really going on, or lay the groundwork for whoever cracks it next (maybe me!)."
+  - "Hi, I’m Seunghyun (Carter) Yoo! I study AI and math at Purdue. I’m an undergraduate research assistant at the Governance and Responsible AI Lab (GRAIL) and a research fellow in the Supervised Program for Alignment Research (SPAR)."
+  - "I study how language models exploit gaps in their reward signals and how one agent’s behavior affects a group. I’m especially interested in whether we can catch these behaviors inside a model and steer it back on track while preserving the skills it learned."
   - "When I'm not staring at activations, I'm probably eating pizza (a lot of it, honestly) or playing Overwatch and TFT, and I'm always up for chatting about any of them!"
 interests:
   - "Mechanistic Interpretability"
-  - "Technical AI Safety"
-  - "Multi-Agent Systems"
+  - "AI Control"
+  - "Multi-Agent Alignment"
 news: []
 education:
   - school: "Purdue University"
-    time: "Aug. 2024 - Expected Dec. 2027"
+    time: "Aug. 2024 – Dec. 2027 (expected)"
     degree: "B.S. in Artificial Intelligence"
     description: "Minor in Mathematics · West Lafayette, IN"
 teaching:
-  - title: "LikeLion US / OZ Lab"
-    time: "Sep. 2025 - Present"
-    role: "AI Study Leader"
-    description: "Teach LLM From Scratch, MiniArena, and Interpretability for Purdue's Korean student community."
+  - title: "OZ Lab"
+    time: "Sep. 2025 – Present"
+    role: "Founder and Facilitator, AI Safety Study Group"
+    description: "I created a 240-slide curriculum for our four-person group and lead weekly labs and paper discussions on transformer internals, interpretability, AI control, and risks in multi-agent systems. I also led our SwarmStill project at the Swarm Alignment Hackathon."
     image: "/assets/teaching/oz-lab-ai-study.webp"
     image_alt: "AI study session at OZ Lab: students working together on laptops around classroom tables."
-    url: ""
+    url: "https://github.com/CarterYoo/OZ-AI-Study-Material"
+presentations:
+  - title: "Factually Grounded and Human-Aligned RAG Systems for AI Governance and Policy"
+    time: "Nov. 2025"
+    venue: "Poster · Purdue Undergraduate Research Conference"
+  - title: "Co-CoT: A Prompt-Based Framework for Collaborative Chain-of-Thought Reasoning"
+    time: "Oct. 2025"
+    venue: "First-author poster and presentation · RISE AI Conference, University of Notre Dame"
 honors:
   - title: "Full Member, Sigma Xi"
     time: "Jul. 2026"

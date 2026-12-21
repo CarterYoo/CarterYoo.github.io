@@ -84,6 +84,10 @@ html:not(.jackpot) {
   .project-image-link:has([src$="margin-arena.gif"]) { --study: right 48% / 200% 291%; }
   .project-image-link:has([src$="dlm-control.gif"]) { --study: left bottom / 200% 300%; }
   .project-image-link:has([src$="oz-lab-ai-study.webp"]) { --study: right bottom / 200% 300%; }
+  .project-image-link:has([src$="attention-rerouting.png"]) { --quadrant: left top; }
+  .project-image-link:has([src$="policy-reasoning.png"]) { --quadrant: right top; }
+  .project-image-link:has([src$="agent-influence.png"]) { --quadrant: left bottom; }
+  .project-image-link:has([src$="swarmstill.png"]) { --quadrant: right bottom; }
   .project-image-link::after {
     content: '';
     position: absolute;
@@ -92,6 +96,9 @@ html:not(.jackpot) {
   }
   .project-image-link:has([src$="spar-final-report-2026.png"])::after {
     background: url('../../assets/geometry/spar-final-report-2026.webp') center / cover no-repeat;
+  }
+  .project-image-link:has([src$=".png"]):not([href$="spar-final-report-2026.png"])::after {
+    background: url('../../assets/geometry/agent-studies.webp') var(--quadrant) / 200% 200% no-repeat;
   }
   .project-image-link:is(:hover, :focus-visible)::after { opacity: 0; }
   .project-figure figcaption { font: 500 1.02rem/1.55 var(--mono); color: #56626c; }

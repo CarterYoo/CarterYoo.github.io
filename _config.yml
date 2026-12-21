@@ -1,9 +1,9 @@
-title: "Seunghyun Yoo — Personal Website"
-description: "Seunghyun Yoo — Research Fellow at the Supervised Program for Alignment Research and Undergraduate Researcher at GRAIL. AI research, publications, and projects."
+title: "Seunghyun (Carter) Yoo"
+description: "Seunghyun Yoo is an undergraduate research assistant at Purdue’s Governance and Responsible AI Lab and a SPAR research fellow studying mechanistic interpretability, AI control, and multi-agent alignment."
 lang: en
 url: "https://carteryoo.github.io"
 baseurl: ""
-updated: "October 2026"
+updated: "December 2026"
 markdown: kramdown
 highlighter: rouge
 permalink: pretty
